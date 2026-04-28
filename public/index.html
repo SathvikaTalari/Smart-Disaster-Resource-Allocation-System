@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Smart Disaster Resource Allocation System - Real-time intelligent disaster relief coordination with interactive map visualization.">
+  <title>SDRAS — Smart Disaster Resource Allocation System</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">🛡️</div>
+          <div>
+            <h1>Disaster Resource Allocation</h1>
+            <span class="subtitle">Disaster Help</span>
+          </div>
+        </div>
+        <div class="live-clock" id="liveClock">
+          <span class="live-dot"></span>
+          <span id="clockTime">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Action Buttons -->
+        <p class="section-title">⚡ Command Center</p>
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="btnLoadZones" onclick="loadZones()">
+            <span class="btn-icon">🌍</span> Load Disaster Zones
+          </button>
+          <button class="btn btn-success" id="btnAllocate" onclick="allocateResources()" disabled>
+            <span class="btn-icon">🧠</span> Smart Allocate Resources
+          </button>
+          <button class="btn btn-danger" id="btnReset" onclick="resetResources()">
+            <span class="btn-icon">🔄</span> Reset All Deployments
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <p class="section-title">📈 Situation Overview</p>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card red">
+            <div class="stat-value" id="statHighPriority">0</div>
+            <div class="stat-label">Critical Zones</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-value" id="statZones">0</div>
+            <div class="stat-label">Total Zones</div>
+          </div>
+          <div class="stat-card cyan">
+            <div class="stat-value" id="statPeopleAffected">0</div>
+            <div class="stat-label">People Affected</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-value" id="statResources">0</div>
+            <div class="stat-label">Fleet Size</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-value" id="statAllocated">0</div>
+            <div class="stat-label">Deployed</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-value" id="statShelters">0</div>
+            <div class="stat-label">Shelters Open</div>
+          </div>
+        </div>
+
+        <!-- Zone List -->
+        <p class="section-title">📍 Active Disaster Zones</p>
+        <div class="zone-list" id="zoneList">
+          <div class="zone-item" style="justify-content:center; color: var(--text-muted); font-size:12px;">
+            Click "Load Disaster Zones" to begin
+          </div>
+        </div>
+
+        <!-- AI Summary -->
+        <div class="ai-panel" id="aiPanel">
+          <div class="ai-panel-header">
+            <span class="ai-icon">🤖</span>
+            <h3>AI Decision Engine Report</h3>
+            <span class="ai-badge">Gemini</span>
+          </div>
+          <div class="ai-panel-content" id="aiContent"></div>
+        </div>
+
+        <!-- Activity Feed -->
+        <p class="section-title" id="activityTitle" style="display:none;">📡 Live Activity Feed</p>
+        <div class="activity-feed" id="activityFeed"></div>
+
+        <!-- Emergency Request Form -->
+        <p class="section-title">🚨 Submit Emergency Request</p>
+        <form class="emergency-form" id="emergencyForm" onsubmit="submitEmergencyRequest(event)">
+          <div class="form-group">
+            <label for="reqName">Full Name</label>
+            <input type="text" id="reqName" placeholder="e.g., Rajesh Kumar" required>
+          </div>
+          <div class="form-group">
+            <label for="reqLocation">Location / Address</label>
+            <input type="text" id="reqLocation" placeholder="e.g., Andheri West, Mumbai" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reqType">Request Type</label>
+              <select id="reqType" required>
+                <option value="">Select...</option>
+                <option value="Medical">🏥 Medical</option>
+                <option value="Food">🍲 Food & Water</option>
+                <option value="Rescue">🚁 Rescue</option>
+                <option value="Shelter">🏠 Shelter</option>
+                <option value="Other">📋 Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reqSeverity">Severity</label>
+              <select id="reqSeverity" required>
+                <option value="">Level...</option>
+                <option value="critical">🔴 Critical</option>
+                <option value="high">🟠 High</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="low">🟢 Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reqDescription">Situation Description</label>
+            <textarea id="reqDescription" rows="2" placeholder="Describe the situation..."
+              style="width:100%; padding:9px 12px; background:rgba(0,0,0,0.3); border:1px solid var(--border-glass); border-radius:8px; color:var(--text-primary); font-family:'Inter',sans-serif; font-size:13px; resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px;">
+            <span class="btn-icon">📡</span> Transmit Emergency Request
+          </button>
+        </form>
+
+        <!-- Footer -->
+        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-glass);">
+          <a class="nav-link" href="/admin.html">📊 <span>Admin Dashboard</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Map Area ===== -->
+    <main class="map-container">
+      <div id="map"></div>
+
+      <!-- Map Legend -->
+      <div class="map-legend" id="mapLegend">
+        <h4>Legend</h4>
+        <div class="legend-item"><span class="legend-dot"
+            style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span><span>Critical Zone (≥70)</span></div>
+        <div class="legend-item"><span class="legend-dot"
+            style="background:#f97316; box-shadow:0 0 6px #f97316;"></span><span>High Priority (40-69)</span></div>
+        <div class="legend-item"><span class="legend-dot"
+            style="background:#22c55e; box-shadow:0 0 6px #22c55e;"></span><span>Moderate (&lt;40)</span></div>
+        <div class="legend-item"><span class="legend-dot"
+            style="background:#3b82f6; box-shadow:0 0 6px #3b82f6;"></span><span>Resource Unit</span></div>
+        <div class="legend-item"><span class="legend-dot"
+            style="background:#8b5cf6; box-shadow:0 0 6px #8b5cf6;"></span><span>Relief Shelter</span></div>
+        <div class="legend-item"><span class="legend-line"
+            style="background: repeating-linear-gradient(90deg, #06b6d4, #06b6d4 4px, transparent 4px, transparent 8px);"></span><span>Deployment
+            Route</span></div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+          <div class="spinner"></div>
+          <div class="loading-text" id="loadingText">Processing...</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>

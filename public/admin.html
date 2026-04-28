@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SDRAS Admin Dashboard - Monitor disaster zones, resource deployment, shelter capacity, and emergency requests in real-time.">
+  <title>SDRAS — Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-container">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <div class="logo-icon">🛡️</div>
+        <div>
+          <h1>Command Center — Admin</h1>
+          <div class="header-subtitle">Smart Disaster Resource Allocation System • Real-time Monitoring</div>
+        </div>
+      </div>
+      <a href="/" class="back-link">← Back to Map</a>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="admin-stats-grid" id="statsGrid">
+      <div class="admin-stat-card blue">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-value" id="statTotalZones">—</div>
+        <div class="stat-label">Total Zones</div>
+      </div>
+      <div class="admin-stat-card red">
+        <div class="stat-icon">🔴</div>
+        <div class="stat-value" id="statActiveZones">—</div>
+        <div class="stat-label">Active Zones</div>
+      </div>
+      <div class="admin-stat-card green">
+        <div class="stat-icon">🚑</div>
+        <div class="stat-value" id="statTotalResources">—</div>
+        <div class="stat-label">Fleet Size</div>
+      </div>
+      <div class="admin-stat-card cyan">
+        <div class="stat-icon">📤</div>
+        <div class="stat-value" id="statAllocated">—</div>
+        <div class="stat-label">Deployed</div>
+      </div>
+      <div class="admin-stat-card orange">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="statAvailable">—</div>
+        <div class="stat-label">On Standby</div>
+      </div>
+      <div class="admin-stat-card purple">
+        <div class="stat-icon">🚨</div>
+        <div class="stat-value" id="statPendingRequests">—</div>
+        <div class="stat-label">Pending SOS</div>
+      </div>
+      <div class="admin-stat-card green">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-value" id="statShelters">—</div>
+        <div class="stat-label">Shelters Open</div>
+      </div>
+      <div class="admin-stat-card blue">
+        <div class="stat-icon">📡</div>
+        <div class="stat-value" id="statTotalRequests">—</div>
+        <div class="stat-label">Total Requests</div>
+      </div>
+    </div>
+
+    <!-- Zones Table -->
+    <div class="admin-section">
+      <h2>📍 Disaster Zones — Priority Report</h2>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="zonesTable">
+          <thead>
+            <tr>
+              <th>Zone Name</th>
+              <th>Type</th>
+              <th>People Affected</th>
+              <th>Damage</th>
+              <th>Weather</th>
+              <th>Priority Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="zonesTableBody">
+            <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Resources Table -->
+    <div class="admin-section">
+      <h2>🚑 Resource Fleet — Deployment Status</h2>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="resourcesTable">
+          <thead>
+            <tr>
+              <th>Unit Name</th>
+              <th>Type</th>
+              <th>Crew</th>
+              <th>Status</th>
+              <th>Assigned To</th>
+              <th>Equipment</th>
+            </tr>
+          </thead>
+          <tbody id="resourcesTableBody">
+            <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Shelters Table -->
+    <div class="admin-section">
+      <h2>🏠 Emergency Shelters — Capacity Monitor</h2>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="sheltersTable">
+          <thead>
+            <tr>
+              <th>Shelter Name</th>
+              <th>Capacity</th>
+              <th>Occupancy</th>
+              <th>Available</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="sheltersTableBody">
+            <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Requests Table -->
+    <div class="admin-section">
+      <h2>🚨 Emergency Requests — SOS Feed</h2>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="requestsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Received</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody">
+            <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
